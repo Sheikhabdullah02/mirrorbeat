@@ -1,0 +1,34 @@
+# Mirrorbeat
+
+A popular heart disease file makes models look almost perfect. This shows why they are not.
+
+![Accuracy with repeated patients and with each patient once](inflated-scores.png)
+
+## What it found
+
+The file has 1,025 rows but only **302 different patients**. The rest are exact copies, so a model is often tested on someone it has already seen.
+
+| Model | With copies | Each patient once |
+|---|---|---|
+| Random forest | 99.5% | 82.0% |
+| Nearest neighbour | 99.3% | 75.4% |
+| Decision tree | 99.2% | 73.1% |
+| Support vector machine | 92.3% | 82.0% |
+| Logistic regression | 84.8% | **82.9%** |
+| Naive Bayes | 84.4% | 75.1% |
+
+The models that memorise best gained most from the copies. Without them, the simplest model comes first, though the top three are too close to separate.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+python mirrorbeat.py
+```
+
+## Limits
+
+302 patients is a small group. This is a lesson about data, not a medical tool.
