@@ -1,4 +1,4 @@
-# Mirrorbeat
+# Mirrorbeat: duplicates in the heart disease dataset
 
 A popular heart disease file makes models look almost perfect. This shows why they are not.
 
