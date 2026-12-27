@@ -24,7 +24,6 @@ models = {
 }
 full = pd.read_csv("heart.csv")
 unique = full.drop_duplicates()
-print(f"{len(full)} rows, {len(unique)} different patients")
 
 
 def scores(df):
@@ -38,17 +37,19 @@ def scores(df):
     return result
 
 
-table = pd.DataFrame({"With repeats": scores(full), "Each patient once": scores(unique)})
-table = table.sort_values("With repeats")
-print(table.round(1).to_string())
+if __name__ == "__main__":
+    print(f"{len(full)} rows, {len(unique)} different patients")
+    table = pd.DataFrame({"With repeats": scores(full), "Each patient once": scores(unique)})
+    table = table.sort_values("With repeats")
+    print(table.round(1).to_string())
 
-fig, ax = plt.subplots(figsize=(8, 4.2))
-rows = np.arange(len(table))
-ax.hlines(rows, table["Each patient once"], table["With repeats"], color="#cbd5e1", linewidth=3)
-ax.scatter(table["With repeats"], rows, color="#dc6b2f", s=70, label="With repeated patients", zorder=3)
-ax.scatter(table["Each patient once"], rows, color="#0e7490", s=70, label="Each patient counted once", zorder=3)
-ax.set(yticks=rows, yticklabels=table.index, xlabel="Accuracy in cross-validation (%)", xlim=(65, 102))
-ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False)
-ax.spines[["top", "right"]].set_visible(False)
-fig.tight_layout()
-fig.savefig("inflated-scores.png", dpi=150)
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    rows = np.arange(len(table))
+    ax.hlines(rows, table["Each patient once"], table["With repeats"], color="#cbd5e1", linewidth=3)
+    ax.scatter(table["With repeats"], rows, color="#dc6b2f", s=70, label="With repeated patients", zorder=3)
+    ax.scatter(table["Each patient once"], rows, color="#0e7490", s=70, label="Each patient counted once", zorder=3)
+    ax.set(yticks=rows, yticklabels=table.index, xlabel="Accuracy in cross-validation (%)", xlim=(65, 102))
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig("inflated-scores.png", dpi=150)

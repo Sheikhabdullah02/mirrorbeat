@@ -4,6 +4,8 @@ A popular heart disease file makes models look almost perfect. This shows why th
 
 ![Accuracy with repeated patients and with each patient once](inflated-scores.png)
 
+Read the [case study](https://sheikhabdullah-dev.github.io/work/mirrorbeat/).
+
 ## What it found
 
 The file has 1,025 rows but only **302 different patients**. The rest are exact copies, so a model is often tested on someone it has already seen.
@@ -27,6 +29,12 @@ pip install -r requirements.txt
 
 ```bash
 python mirrorbeat.py
+```
+
+## Test it
+
+```bash
+python -m unittest
 ```
 
 ## Limits
