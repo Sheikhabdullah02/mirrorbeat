@@ -40,3 +40,7 @@ python -m unittest
 ## Limits
 
 302 patients is a small group. This is a lesson about data, not a medical tool.
+
+## Data credit
+
+Janosi, A., Steinbrunn, W., Pfisterer, M., & Detrano, R. (1989). *Heart Disease* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C52P4X. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The file used here is a changed copy: some values are recoded and rows are repeated, which is the subject of this project.
